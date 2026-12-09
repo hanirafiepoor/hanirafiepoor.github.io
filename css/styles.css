@@ -947,6 +947,18 @@ ul, ol {
   font-size: 0.88rem;
 }
 
+.footer-credit a {
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(194, 59, 117, 0.55);
+  font-weight: 500;
+}
+
+.footer-credit a:hover {
+  color: #e8a0bc;
+  border-color: #C23B75;
+}
+
 /* Reveal motion */
 .reveal {
   opacity: 0;
