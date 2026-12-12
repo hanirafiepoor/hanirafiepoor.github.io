@@ -18,6 +18,7 @@
   <header class="site-header" id="siteHeader">
     <div class="header-inner">
       <a class="brand" href="#top" aria-label="Haniyeh Rafiepoor home">
+        <span class="brand-mark" aria-hidden="true"></span>
         <span class="brand-text">
           <strong>Haniyeh Rafiepoor</strong>
           <em>MD · Research</em>
@@ -31,11 +32,12 @@
         <a href="#skills">Skills</a>
         <a href="#contact">Contact</a>
       </nav>
-      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
-        <span></span><span></span>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
       </button>
     </div>
   </header>
+  <div class="nav-backdrop" id="navBackdrop" hidden></div>
 
   <main id="main">
     <!-- HERO -->
@@ -51,6 +53,7 @@
         <div class="hero-content">
           <p class="hero-kicker reveal">Postdoctoral Research Fellow · TUMS</p>
           <h1 class="hero-name reveal">Haniyeh Rafiepoor</h1>
+          <p class="hero-divider reveal" aria-hidden="true"><span></span></p>
           <p class="hero-role reveal">Physician. Cancer biologist. Digital pathology researcher.</p>
           <p class="hero-lead reveal">
             Building machine-learning and bioinformatics methods that turn clinical and histopathological data into clearer oncology insight.
@@ -70,7 +73,7 @@
     </section>
 
     <!-- ABOUT -->
-    <section class="section about" id="about">
+    <section class="section about has-photo-bg" id="about" style="--section-bg: url('assets/img/bg-lab-digital.jpg')">
       <div class="wrap">
         <div class="section-intro reveal">
           <p class="eyebrow">About</p>
@@ -121,7 +124,7 @@
 
     <!-- EDUCATION -->
     <section class="section education has-photo-bg" id="education" style="--section-bg: url('assets/img/bg-lab-digital.jpg')">
-      <div class="wrap narrow">
+      <div class="wrap">
         <div class="section-intro reveal">
           <p class="eyebrow">Education</p>
           <h2>Academic path</h2>
@@ -147,7 +150,7 @@
     </section>
 
     <!-- EXPERIENCE -->
-    <section class="section experience has-photo-bg experience-photo" id="experience" style="--section-bg: url('assets/img/bg-lab-digital.jpg')">
+    <section class="section experience has-photo-bg" id="experience" style="--section-bg: url('assets/img/bg-lab-digital.jpg')">
       <div class="wrap">
         <div class="section-intro reveal">
           <p class="eyebrow">Experience</p>
@@ -178,23 +181,32 @@
             <p class="org"><a href="https://imattco.ir/" target="_blank" rel="noopener">IMATT Group</a></p>
             <p>Leading the medical team across product and research initiatives.</p>
           </article>
-          <article class="timeline-item reveal">
-            <time>Apr 2021 — Jan 2024</time>
-            <h3>Deputy of Research</h3>
-            <p class="org">BioCan Student Association, TUMS</p>
-            <p>Head of biology and oncology research team; educational and scientific workshop coordinator.</p>
-          </article>
-          <article class="timeline-item reveal">
-            <time>Jan 2020 — Jan 2022</time>
-            <h3>Member · Head of Research Team</h3>
-            <p class="org">Medication Student Association, TUMS</p>
-          </article>
-          <article class="timeline-item reveal">
-            <time>2017 — 2022</time>
-            <h3>Biology Olympiad Mentor &amp; Teacher</h3>
-            <p class="org">Young Scholars Club &amp; Farzanegan High Schools</p>
-            <p>Mentorship, biochemistry and herbology instruction, and laboratory teaching.</p>
-          </article>
+
+          <div class="more-block" data-more>
+            <div class="more-panel" hidden>
+              <article class="timeline-item">
+                <time>Apr 2021 — Jan 2024</time>
+                <h3>Deputy of Research</h3>
+                <p class="org">BioCan Student Association, TUMS</p>
+                <p>Head of biology and oncology research team; educational and scientific workshop coordinator.</p>
+              </article>
+              <article class="timeline-item">
+                <time>Jan 2020 — Jan 2022</time>
+                <h3>Member · Head of Research Team</h3>
+                <p class="org">Medication Student Association, TUMS</p>
+              </article>
+              <article class="timeline-item">
+                <time>2017 — 2022</time>
+                <h3>Biology Olympiad Mentor &amp; Teacher</h3>
+                <p class="org">Young Scholars Club &amp; Farzanegan High Schools</p>
+                <p>Mentorship, biochemistry and herbology instruction, and laboratory teaching.</p>
+              </article>
+            </div>
+            <button class="more-btn" type="button" aria-expanded="false">
+              <span class="more-btn__show">More experience</span>
+              <span class="more-btn__hide">Show less</span>
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -236,40 +248,51 @@
               <p>NIMAD-funded software to improve endoscopic detection of premalignant lesions and early gastric cancers. <span class="code">IR.NIMAD.REC.1400.166</span></p>
             </div>
           </li>
-          <li class="reveal">
-            <span class="proj-num">05</span>
-            <div>
-              <h3>Gastric cancer biomarkers via miRNA bioinformatics</h3>
-              <p>Identification of potential biomarkers associated with effective miRs. <span class="code">IR.TUMS.IKHC.REC.1401.414</span></p>
-            </div>
-          </li>
-          <li class="reveal">
-            <span class="proj-num">06</span>
-            <div>
-              <h3>Lung cancer metabolomic panel</h3>
-              <p>Comprehensive evaluation through advanced bioinformatic approaches. <span class="code">IR.TUMS.IKHC.REC.1403.055</span></p>
-            </div>
-          </li>
-          <li class="reveal">
-            <span class="proj-num">07</span>
-            <div>
-              <h3>National lung cancer risk assessment model</h3>
-              <p>Designing a population-oriented risk model for lung cancer.</p>
-            </div>
-          </li>
-          <li class="reveal">
-            <span class="proj-num">08</span>
-            <div>
-              <h3>Socioeconomic factors in breast cancer survival</h3>
-              <p>Hierarchical framework and mediation analysis of incidence and survival.</p>
-            </div>
-          </li>
         </ol>
+
+        <div class="more-block reveal" data-more>
+          <div class="more-panel" hidden>
+            <ol class="project-list project-list--cont" start="5">
+              <li>
+                <span class="proj-num">05</span>
+                <div>
+                  <h3>Gastric cancer biomarkers via miRNA bioinformatics</h3>
+                  <p>Identification of potential biomarkers associated with effective miRs. <span class="code">IR.TUMS.IKHC.REC.1401.414</span></p>
+                </div>
+              </li>
+              <li>
+                <span class="proj-num">06</span>
+                <div>
+                  <h3>Lung cancer metabolomic panel</h3>
+                  <p>Comprehensive evaluation through advanced bioinformatic approaches. <span class="code">IR.TUMS.IKHC.REC.1403.055</span></p>
+                </div>
+              </li>
+              <li>
+                <span class="proj-num">07</span>
+                <div>
+                  <h3>National lung cancer risk assessment model</h3>
+                  <p>Designing a population-oriented risk model for lung cancer.</p>
+                </div>
+              </li>
+              <li>
+                <span class="proj-num">08</span>
+                <div>
+                  <h3>Socioeconomic factors in breast cancer survival</h3>
+                  <p>Hierarchical framework and mediation analysis of incidence and survival.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+          <button class="more-btn more-btn--on-dark" type="button" aria-expanded="false">
+            <span class="more-btn__show">More projects (+4)</span>
+            <span class="more-btn__hide">Show less</span>
+          </button>
+        </div>
       </div>
     </section>
 
     <!-- PUBLICATIONS -->
-    <section class="section publications has-photo-bg publications-photo" id="publications" style="--section-bg: url('assets/img/bg-research-histo.jpg')">
+    <section class="section publications has-photo-bg" id="publications" style="--section-bg: url('assets/img/bg-research-histo.jpg')">
       <div class="wrap">
         <div class="section-intro reveal">
           <p class="eyebrow">Publications</p>
@@ -280,19 +303,19 @@
             <cite>Rafiepoor, H., et al.</cite>
             Exploring the potential of machine learning in gastric cancer: prognostic biomarkers, subtyping, and stratification.
             <em>BMC Cancer</em>, 2025.
-            <a href="https://doi.org/10.1186/s12885-025-14204-x" target="_blank" rel="noopener">doi.org/10.1186/s12885-025-14204-x</a>
+            <a href="https://doi.org/10.1186/s12885-025-14204-x" target="_blank" rel="noopener">DOI</a>
           </li>
           <li class="reveal">
             <cite>Rafiepoor, H., et al.</cite>
             Comparison of machine learning models for classification of breast cancer risk based on clinical data.
             <em>Cancer Reports</em>, 2025.
-            <a href="https://doi.org/10.1002/cnr2.70175" target="_blank" rel="noopener">doi.org/10.1002/cnr2.70175</a>
+            <a href="https://doi.org/10.1002/cnr2.70175" target="_blank" rel="noopener">DOI</a>
           </li>
           <li class="reveal">
             <cite>Rafiepoor, H., et al.</cite>
             Diagnostic power of MicroRNAs in melanoma: integrating machine learning for enhanced accuracy and pathway analysis.
             <em>Journal of Cellular and Molecular Medicine</em>, 2025.
-            <a href="https://doi.org/10.1111/jcmm.70367" target="_blank" rel="noopener">doi.org/10.1111/jcmm.70367</a>
+            <a href="https://doi.org/10.1111/jcmm.70367" target="_blank" rel="noopener">DOI</a>
           </li>
           <li class="reveal">
             <cite>Rafiepoor H, et al.</cite>
@@ -301,43 +324,48 @@
           </li>
         </ul>
 
-        <details class="pub-more reveal">
-          <summary>More publications <span aria-hidden="true">(+6)</span></summary>
-          <ul class="pub-list">
-            <li>
-              <cite>Salehi Nezamabadi S, Rafiepoor H, et al.</cite>
-              Novel computer-aided systems for interpreting immunohistochemistry (IHC) results in breast cancer based on deep learning algorithms: A systematic review.
-              <em>Basic &amp; Clinical Cancer Research</em>, 2024;15(2):114-129.
-            </li>
-            <li>
-              <cite>Bagherani, N., … Rafipour, H., et al.</cite>
-              Pathological and immunohistochemical assessment of aging of the abdominal skin treated with carboxytherapy: A randomized, split-body trial.
-              <em>The Journal of Clinical and Aesthetic Dermatology</em>, 2024;17(8):62–69.
-            </li>
-            <li>
-              <cite>Alizadeh, M., … Rafiepoor, H., et al.</cite>
-              Effect of virtual case-based learning (CBL) using the flipped class and peer instruction on the motivation to learn basic sciences.
-              <em>BMC Medical Education</em>, 2024.
-              <a href="https://doi.org/10.1186/s12909-024-06229-w" target="_blank" rel="noopener">doi.org/10.1186/s12909-024-06229-w</a>
-            </li>
-            <li>
-              <cite>Banoei, M. M., Rafiepoor, H., et al.</cite>
-              Unraveling complex relationships between COVID-19 risk factors using machine learning based models for predicting mortality of hospitalized patients and identification of high-risk group: a large retrospective study.
-              <em>Frontiers in Medicine</em>, 2023.
-              <a href="https://doi.org/10.3389/fmed.2023.1170331" target="_blank" rel="noopener">doi.org/10.3389/fmed.2023.1170331</a>
-            </li>
-            <li>
-              <cite>Mirzaeian L, Rafipour H, Hashemi S, Amanpour S.</cite>
-              Cryopreservation options to preserve fertility in female cancer patients: available clinical practice and investigational strategies from the oncology guidelines point of view.
-              <em>Basic &amp; Clinical Cancer Research</em>, 12(1).
-            </li>
-            <li>
-              <cite>Rafipour H, Mohebbi E, Zendehdel K, et al.</cite>
-              Opium carcinogenicity: A systematic review of experimental studies.
-              <em>Basic &amp; Clinical Cancer Research</em>, 12(2):98-108.
-            </li>
-          </ul>
-        </details>
+        <div class="more-block reveal" data-more>
+          <div class="more-panel" hidden>
+            <ul class="pub-list">
+              <li>
+                <cite>Salehi Nezamabadi S, Rafiepoor H, et al.</cite>
+                Novel computer-aided systems for interpreting immunohistochemistry (IHC) results in breast cancer based on deep learning algorithms: A systematic review.
+                <em>Basic &amp; Clinical Cancer Research</em>, 2024;15(2):114-129.
+              </li>
+              <li>
+                <cite>Bagherani, N., … Rafipour, H., et al.</cite>
+                Pathological and immunohistochemical assessment of aging of the abdominal skin treated with carboxytherapy: A randomized, split-body trial.
+                <em>The Journal of Clinical and Aesthetic Dermatology</em>, 2024;17(8):62–69.
+              </li>
+              <li>
+                <cite>Alizadeh, M., … Rafiepoor, H., et al.</cite>
+                Effect of virtual case-based learning (CBL) using the flipped class and peer instruction on the motivation to learn basic sciences.
+                <em>BMC Medical Education</em>, 2024.
+                <a href="https://doi.org/10.1186/s12909-024-06229-w" target="_blank" rel="noopener">DOI</a>
+              </li>
+              <li>
+                <cite>Banoei, M. M., Rafiepoor, H., et al.</cite>
+                Unraveling complex relationships between COVID-19 risk factors using machine learning based models for predicting mortality of hospitalized patients and identification of high-risk group: a large retrospective study.
+                <em>Frontiers in Medicine</em>, 2023.
+                <a href="https://doi.org/10.3389/fmed.2023.1170331" target="_blank" rel="noopener">DOI</a>
+              </li>
+              <li>
+                <cite>Mirzaeian L, Rafipour H, Hashemi S, Amanpour S.</cite>
+                Cryopreservation options to preserve fertility in female cancer patients: available clinical practice and investigational strategies from the oncology guidelines point of view.
+                <em>Basic &amp; Clinical Cancer Research</em>, 12(1).
+              </li>
+              <li>
+                <cite>Rafipour H, Mohebbi E, Zendehdel K, et al.</cite>
+                Opium carcinogenicity: A systematic review of experimental studies.
+                <em>Basic &amp; Clinical Cancer Research</em>, 12(2):98-108.
+              </li>
+            </ul>
+          </div>
+          <button class="more-btn" type="button" aria-expanded="false">
+            <span class="more-btn__show">More publications (+6)</span>
+            <span class="more-btn__hide">Show less</span>
+          </button>
+        </div>
       </div>
     </section>
 
@@ -349,85 +377,88 @@
           <h2>Skills &amp; tools</h2>
         </div>
         <div class="skills-grid">
-          <div class="skill-block reveal">
+          <article class="skill-block reveal">
             <h3>Analysis</h3>
             <ul>
               <li>Statistical &amp; epidemiological data analysis</li>
               <li>Machine learning &amp; AI modeling</li>
               <li>Bioinformatics — expression, enrichment, GWAS</li>
             </ul>
-          </div>
-          <div class="skill-block reveal">
+          </article>
+          <article class="skill-block reveal">
             <h3>Programming</h3>
             <ul>
               <li>Python — ML &amp; statistical analysis</li>
               <li>R — biostatistics &amp; modeling</li>
               <li>SAS — clinical &amp; research analytics</li>
             </ul>
-          </div>
-          <div class="skill-block reveal">
+          </article>
+          <article class="skill-block reveal">
             <h3>Digital pathology</h3>
             <ul>
               <li>QuPath</li>
               <li>Cytomine</li>
               <li>Histopathology image pipelines</li>
             </ul>
-          </div>
-          <div class="skill-block reveal">
+          </article>
+          <article class="skill-block reveal">
             <h3>Laboratory</h3>
             <ul>
               <li>ELISA, PCR, gel electrophoresis</li>
               <li>Enzyme assays &amp; staining</li>
               <li>Light microscopy &amp; core lab methods</li>
             </ul>
-          </div>
+          </article>
         </div>
       </div>
     </section>
 
     <!-- CONTACT -->
-    <section class="section contact has-photo-bg contact-photo" id="contact" style="--section-bg: url('assets/img/bg-hero-pathology.jpg')">
-      <div class="wrap contact-wrap">
-        <div class="contact-main reveal">
-          <p class="eyebrow">Contact</p>
-          <h2>Let’s collaborate</h2>
-          <p class="section-lead">
-            Open to research collaborations in oncology AI, digital pathology, and cancer epidemiology.
-          </p>
-          <a class="contact-email" href="mailto:haniyehrafipour@gmail.com">haniyehrafipour@gmail.com</a>
-          <div class="contact-links">
-            <a href="https://www.linkedin.com/in/haniyeh-rafiepoor-35956b168" target="_blank" rel="noopener">LinkedIn</a>
-            <a href="assets/cv.pdf" download="Haniyeh-Rafiepoor-CV.pdf">Download CV</a>
+    <section class="section contact has-photo-bg" id="contact" style="--section-bg: url('assets/img/bg-hero-pathology.jpg')">
+      <div class="wrap">
+        <div class="contact-panel reveal">
+          <div class="section-intro">
+            <p class="eyebrow">Contact</p>
+            <h2>Let’s collaborate</h2>
+            <p class="section-lead">
+              Open to research collaborations in oncology AI, digital pathology, and cancer epidemiology.
+            </p>
           </div>
+          <div class="contact-actions">
+            <a class="btn btn-primary" href="mailto:haniyehrafipour@gmail.com">haniyehrafipour@gmail.com</a>
+            <a class="btn btn-ghost" href="https://www.linkedin.com/in/haniyeh-rafiepoor-35956b168" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="btn btn-ghost" href="assets/cv.pdf" download="Haniyeh-Rafiepoor-CV.pdf">Download CV</a>
+          </div>
+          <p class="contact-meta">Tehran, Iran</p>
         </div>
-        <aside class="refs reveal">
-          <h3>References</h3>
-          <div class="ref">
-            <strong>Dr. Saeid Amanpour</strong>
-            <span>Deputy Head of Research, Cancer Biology Research Center</span>
-            <a href="mailto:amanpour_s@tums.ac.ir">amanpour_s@tums.ac.ir</a>
-          </div>
-          <div class="ref">
-            <strong>Dr. Kazem Zendehdel</strong>
-            <span>Head of Cancer Biology Research Center, Cancer Institute, TUMS</span>
-            <a href="mailto:kzendeh@sina.tums.ac.ir">kzendeh@sina.tums.ac.ir</a>
-          </div>
-          <div class="ref">
-            <strong>Dr. Reza Shirkoohi</strong>
-            <span>Professor of Genetics, Cancer Biology Research Center, TUMS</span>
-            <a href="mailto:r_shirkoohi@yahoo.com">r_shirkoohi@yahoo.com</a>
-          </div>
-        </aside>
+
+        <div class="refs reveal">
+          <h3 class="subhead">References</h3>
+          <ul class="ref-list">
+            <li>
+              <strong>Dr. Saeid Amanpour</strong>
+              <span>Deputy Head of Research, Cancer Biology Research Center</span>
+              <a href="mailto:amanpour_s@tums.ac.ir">amanpour_s@tums.ac.ir</a>
+            </li>
+            <li>
+              <strong>Dr. Kazem Zendehdel</strong>
+              <span>Head of Cancer Biology Research Center, Cancer Institute, TUMS</span>
+              <a href="mailto:kzendeh@sina.tums.ac.ir">kzendeh@sina.tums.ac.ir</a>
+            </li>
+            <li>
+              <strong>Dr. Reza Shirkoohi</strong>
+              <span>Professor of Genetics, Cancer Biology Research Center, TUMS</span>
+              <a href="mailto:r_shirkoohi@yahoo.com">r_shirkoohi@yahoo.com</a>
+            </li>
+          </ul>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <div class="footer-brand">
-        <span>Haniyeh Rafiepoor</span>
-      </div>
-      <p>© <span id="year"></span> · Physician &amp; cancer data scientist</p>
+      <p>© <span id="year"></span> Haniyeh Rafiepoor · Physician &amp; cancer data scientist</p>
       <p class="footer-credit">
         Designed by
         <a href="https://alixahedi.github.io" target="_blank" rel="noopener">Ali Zahedi</a>

@@ -2,11 +2,11 @@
   const header = document.getElementById("siteHeader");
   const menuToggle = document.getElementById("menuToggle");
   const nav = document.getElementById("nav");
+  const backdrop = document.getElementById("navBackdrop");
   const year = document.getElementById("year");
 
   if (year) year.textContent = String(new Date().getFullYear());
 
-  // Header shadow on scroll
   const onScroll = () => {
     if (!header) return;
     header.classList.toggle("is-scrolled", window.scrollY > 24);
@@ -14,22 +14,59 @@
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
 
-  // Mobile nav
+  const setMenuOpen = (open) => {
+    if (!menuToggle || !nav) return;
+    nav.classList.toggle("is-open", open);
+    header?.classList.toggle("is-menu-open", open);
+    document.body.classList.toggle("is-nav-open", open);
+    menuToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    menuToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+
+    if (backdrop) {
+      if (open) {
+        backdrop.hidden = false;
+        requestAnimationFrame(() => backdrop.classList.add("is-visible"));
+      } else {
+        backdrop.classList.remove("is-visible");
+        window.setTimeout(() => {
+          if (!nav.classList.contains("is-open")) backdrop.hidden = true;
+        }, 280);
+      }
+    }
+  };
+
   if (menuToggle && nav) {
     menuToggle.addEventListener("click", () => {
-      const open = nav.classList.toggle("is-open");
-      menuToggle.setAttribute("aria-expanded", open ? "true" : "false");
-      menuToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      setMenuOpen(!nav.classList.contains("is-open"));
     });
 
     nav.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        nav.classList.remove("is-open");
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.setAttribute("aria-label", "Open menu");
-      });
+      link.addEventListener("click", () => setMenuOpen(false));
+    });
+
+    backdrop?.addEventListener("click", () => setMenuOpen(false));
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 780) setMenuOpen(false);
     });
   }
+
+  // More / Show less toggles
+  document.querySelectorAll("[data-more]").forEach((block) => {
+    const panel = block.querySelector(".more-panel");
+    const btn = block.querySelector(".more-btn");
+    if (!panel || !btn) return;
+
+    btn.addEventListener("click", () => {
+      const open = block.classList.toggle("is-open");
+      panel.hidden = !open;
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  });
 
   // Reveal on scroll
   const reveals = document.querySelectorAll(".reveal");
@@ -50,9 +87,8 @@
     reveals.forEach((el) => el.classList.add("is-visible"));
   }
 
-  // Hero reveals immediately (portrait first, then copy)
   document.querySelectorAll(".hero .reveal").forEach((el, i) => {
-    window.setTimeout(() => el.classList.add("is-visible"), 60 + i * 100);
+    window.setTimeout(() => el.classList.add("is-visible"), 80 + i * 110);
   });
 
   // Active section highlighting
